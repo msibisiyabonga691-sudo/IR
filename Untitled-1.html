@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IR Study Guide: Mpofu-Walsh Extended</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-yellow: #fcee0a;
+            --deep-purple: #2d1b4e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(79, 70, 229, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(79, 70, 229, 0.8); }
+        }
+        .glow-effect { animation: pulse-glow 3s infinite; }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Simulation Canvas */
+        canvas {
+            border-radius: 0.5rem;
+            width: 100%;
+            height: 350px;
+            background: #020617;
+        }
+
+        /* Card Flip */
+        .flip-card {
+            perspective: 1000px;
+            height: 250px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Theory Detail Expansion */
+        .theory-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        .theory-content.active {
+            max-height: 2000px; /* Arbitrary large number */
+            transition: max-height 0.8s ease-in;
+        }
+
+        /* Nav Active State */
+        .nav-item.active {
+            color: #00f3ff;
+            border-bottom: 2px solid #00f3ff;
+        }
+
+        /* Quote Block */
+        .quote-block {
+            border-left: 4px solid #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-globe-americas text-3xl text-indigo-500"></i>
+                    <span class="text-xl font-bold display-font tracking-wider text-white">IR<span class="text-indigo-500">STUDY</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="scrollToSection('intro')" class="nav-item active hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Intro</button>
+                        <button onclick="scrollToSection('timeline')" class="nav-item hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">History</button>
+                        <button onclick="scrollToSection('theories')" class="nav-item hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Deep Dive</button>
+                        <button onclick="scrollToSection('simulations')" class="nav-item hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors">Simulations</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="intro" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 float-anim">
+                International Relations
+            </h1>
+            <p class="text-xl text-slate-400 mb-8 max-w-3xl mx-auto">
+                An interactive study guide based on <span class="text-white font-semibold">Sizwe Mpofu-Walsh's</span> comprehensive introduction to the discipline. 
+                Explore history, theories, and contemporary simulations.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="scrollToSection('theories')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg shadow-indigo-500/30">
+                    Start Learning
+                </button>
+                <button onclick="scrollToSection('simulations')" class="glass-panel hover:bg-slate-800 text-white px-8 py-3 rounded-full font-semibold transition-all border border-slate-600">
+                    View Simulations
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 1 & 2: What is IR & Perspectives -->
+    <section class="py-16 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-white mb-4"><span class="text-indigo-500">Ch 1 & 2:</span> The Discipline & Perspectives</h2>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        International Relations (IR) is the study of relationships between nations, states, and non-state actors. 
+                        Mpofu-Walsh emphasizes that IR is not just about "high politics" (wars and treaties) but also about the underlying structures of power, economics, and culture.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-pink-500 flex items-center justify-center mt-1">
+                                <i class="fas fa-eye text-xs text-white"></i>
+                            </div>
+                            <p class="ml-4 text-slate-300"><strong>Multiple Lenses:</strong> No single "truth" in IR. Events are viewed through lenses of history, economics, and culture.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-cyan-500 flex items-center justify-center mt-1">
+                                <i class="fas fa-users text-xs text-white"></i>
+                            </div>
+                            <p class="ml-4 text-slate-300"><strong>Actors:</strong> Beyond states (UN, MNCs, Terrorist groups, NGOs, Individuals).</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-pink-500">
+                        <h3 class="text-xl font-bold text-white mb-2">State</h3>
+                        <p class="text-sm text-slate-400">A political entity with sovereignty, territory, population, and government.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-cyan-500 mt-8">
+                        <h3 class="text-xl font-bold text-white mb-2">Nation</h3>
+                        <p class="text-sm text-slate-400">A group of people with shared identity, culture, or ethnicity.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-yellow-500">
+                        <h3 class="text-xl font-bold text-white mb-2">IGO</h3>
+                        <p class="text-sm text-slate-400">Intergovernmental Organizations (e.g., UN, AU).</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-purple-500 mt-8">
+                        <h3 class="text-xl font-bold text-white mb-2">NGO</h3>
+                        <p class="text-sm text-slate-400">Non-Governmental Organizations (e.g., Amnesty Int.).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 3 & 4: History Timeline -->
+    <section id="timeline" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-indigo-900/20 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-4xl font-bold text-center mb-16 text-white"><span class="text-indigo-500">Ch 3 & 4:</span> History of the State System</h2>
+            
+            <div class="relative">
+                <!-- Vertical Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-indigo-500 to-pink-500"></div>
+
+                <!-- Event 1 -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline group">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-12 h-12 rounded-full border-4 border-indigo-500 group-hover:scale-110 transition-transform">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1648</h1>
+                    </div>
+                    <div class="order-1 w-5/12 px-6 py-4 glass-panel rounded-lg shadow-xl hover:bg-slate-800 transition-colors cursor-pointer" onclick="toggleDetail('detail-1')">
+                        <h3 class="mb-2 font-bold text-white text-xl">The Peace of Westphalia</h3>
+                        <p class="text-sm leading-snug text-slate-300">End of the 30 Years' War. Birth of the modern state system based on sovereignty and non-interference.</p>
+                        <div id="detail-1" class="hidden mt-4 pt-4 border-t border-slate-600 text-sm text-slate-400">
+                            <strong>Key Concept:</strong> Sovereignty. States agreed to stop interfering in the religious affairs of other states.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline group">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-12 h-12 rounded-full border-4 border-pink-500 group-hover:scale-110 transition-transform">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1945</h1>
+                    </div>
+                    <div class="order-1 w-5/12 px-6 py-4 glass-panel rounded-lg shadow-xl hover:bg-slate-800 transition-colors cursor-pointer text-right" onclick="toggleDetail('detail-2')">
+                        <h3 class="mb-2 font-bold text-white text-xl">End of WWII & UN</h3>
+                        <p class="text-sm leading-snug text-slate-300">Creation of the United Nations. Decolonization begins in Asia and Africa.</p>
+                        <div id="detail-2" class="hidden mt-4 pt-4 border-t border-slate-600 text-sm text-slate-400 text-left">
+                            <strong>Key Concept:</strong> Self-determination. The global map changes drastically as European empires collapse.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="mb-12 flex justify-between items-center w-full right-timeline group">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-12 h-12 rounded-full border-4 border-yellow-500 group-hover:scale-110 transition-transform">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1947</h1>
+                    </div>
+                    <div class="order-1 w-5/12 px-6 py-4 glass-panel rounded-lg shadow-xl hover:bg-slate-800 transition-colors cursor-pointer" onclick="toggleDetail('detail-3')">
+                        <h3 class="mb-2 font-bold text-white text-xl">The Cold War Begins</h3>
+                        <p class="text-sm leading-snug text-slate-300">Bipolar world (USA vs USSR). Proxy wars, nuclear deterrence, and the division of the world into spheres of influence.</p>
+                        <div id="detail-3" class="hidden mt-4 pt-4 border-t border-slate-600 text-sm text-slate-400">
+                            <strong>Key Concept:</strong> Bipolarity. Two superpowers dominate global affairs, creating a balance of terror.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline group">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-slate-800 shadow-xl w-12 h-12 rounded-full border-4 border-cyan-500 group-hover:scale-110 transition-transform">
+                        <h1 class="mx-auto font-semibold text-lg text-white">1991</h1>
+                    </div>
+                    <div class="order-1 w-5/12 px-6 py-4 glass-panel rounded-lg shadow-xl hover:bg-slate-800 transition-colors cursor-pointer text-right" onclick="toggleDetail('detail-4')">
+                        <h3 class="mb-2 font-bold text-white text-xl">End of Cold War</h3>
+                        <p class="text-sm leading-snug text-slate-300">Soviet Union collapses. US becomes the sole superpower (Unipolar moment). Rise of globalization.</p>
+                        <div id="detail-4" class="hidden mt-4 pt-4 border-t border-slate-600 text-sm text-slate-400 text-left">
+                            <strong>Key Concept:</strong> Unipolarity. Debate begins about the "End of History" (Fukuyama) vs "Clash of Civilizations" (Huntington).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTENDED THEORIES SECTION -->
+    <section id="theories" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Theoretical Frameworks</h2>
+                <p class="text-slate-400">Chapters 5 through 10: Deep Dive into the lenses of IR.</p>
+            </div>
+
+            <!-- Realism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-red-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-realism')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-chess-rook text-3xl text-red-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Realism</h3>
+                                <p class="text-red-400 text-sm">Chapter 5 • Power Politics</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-realism"></i>
+                    </div>
+                </div>
+                <div id="theory-realism" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <ul class="space-y-2 text-slate-300 text-sm mb-6">
+                                <li class="flex gap-2"><i class="fas fa-check text-red-500 mt-1"></i> <strong>Statism:</strong> States are the primary actors.</li>
+                                <li class="flex gap-2"><i class="fas fa-check text-red-500 mt-1"></i> <strong>Survival:</strong> The international system is anarchic; states must look out for themselves.</li>
+                                <li class="flex gap-2"><i class="fas fa-check text-red-500 mt-1"></i> <strong>Self-help:</strong> No 911 to call. Military power is the ultimate guarantee of security.</li>
+                            </ul>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Classical vs. Structural (Neorealism)</h4>
+                            <p class="text-slate-300 text-sm mb-2"><strong>Classical (Morgenthau):</strong> Human nature is flawed (lust for power).</p>
+                            <p class="text-slate-300 text-sm"><strong>Structural (Waltz):</strong> It's not human nature, but the structure of the international system (anarchy) that forces states to compete.</p>
+                        </div>
+                        <div>
+                            <div class="quote-block">
+                                "Politics is governed by objective laws that have their roots in human nature."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Hans Morgenthau</div>
+                            </div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Key Concepts</h4>
+                            <div class="space-y-3">
+                                <div class="bg-slate-700 p-3 rounded">
+                                    <span class="text-red-400 font-bold text-xs uppercase">Balance of Power</span>
+                                    <p class="text-xs text-slate-300 mt-1">States form alliances to prevent any single state from becoming too powerful (e.g., NATO vs. Russia).</p>
+                                </div>
+                                <div class="bg-slate-700 p-3 rounded">
+                                    <span class="text-red-400 font-bold text-xs uppercase">Security Dilemma</span>
+                                    <p class="text-xs text-slate-300 mt-1">When one state builds up its military for defense, it threatens others, who then arm up, making the first state less secure.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liberalism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-blue-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-liberalism')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-handshake text-3xl text-blue-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Liberalism</h3>
+                                <p class="text-blue-400 text-sm">Chapter 6 • Institutions & Cooperation</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-liberalism"></i>
+                    </div>
+                </div>
+                <div id="theory-liberalism" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <p class="text-slate-300 text-sm mb-4">Humans are capable of cooperation. The international system is not purely anarchic; it is interdependent.</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Variants</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li class="bg-blue-900/30 p-3 rounded border border-blue-500/30">
+                                    <strong class="text-blue-400">Commercial Liberalism:</strong> Trade creates mutual dependence, making war costly (e.g., US-China trade relations).
+                                </li>
+                                <li class="bg-blue-900/30 p-3 rounded border border-blue-500/30">
+                                    <strong class="text-blue-400">Republican Liberalism:</strong> Democracies don't fight each other (Democratic Peace Theory).
+                                </li>
+                                <li class="bg-blue-900/30 p-3 rounded border border-blue-500/30">
+                                    <strong class="text-blue-400">Neoliberal Institutionalism:</strong> Institutions (UN, WTO) reduce cheating and foster cooperation.
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="quote-block" style="border-color: #3b82f6;">
+                                "Institutions matter. They provide information, reduce transaction costs, and make commitments credible."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Robert Keohane</div>
+                            </div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Absolute vs. Relative Gains</h4>
+                            <p class="text-slate-300 text-sm mb-4">Liberals care about <strong>Absolute Gains</strong> (Is my economy growing?). Realists care about <strong>Relative Gains</strong> (Is my economy growing faster than yours?).</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Modern Example</h4>
+                            <p class="text-slate-300 text-sm">The Paris Climate Agreement. States cooperate not because a hegemon forces them, but because they recognize mutual survival benefits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constructivism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-purple-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-constructivism')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-brain text-3xl text-purple-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Constructivism</h3>
+                                <p class="text-purple-400 text-sm">Chapter 7 • Ideas & Identity</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-constructivism"></i>
+                    </div>
+                </div>
+                <div id="theory-constructivism" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <p class="text-slate-300 text-sm mb-4">The world is socially constructed. Facts do not speak for themselves; they are interpreted through shared ideas, culture, and norms.</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Key Mechanisms</h4>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li><strong>Norms:</strong> Standard of appropriate behavior (e.g., Anti-slavery, Anti-colonialism).</li>
+                                <li><strong>Identity:</strong> How states see themselves and others (e.g., "The West" vs. "The Rest").</li>
+                                <li><strong>Socialization:</strong> States learn behavior by interacting with the international community.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="quote-block" style="border-color: #a855f7;">
+                                "Anarchy is what states make of it."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Alexander Wendt</div>
+                            </div>
+                            <p class="text-slate-300 text-sm mt-4">This famous quote means that anarchy (lack of central government) doesn't automatically mean war. If states view each other as enemies, anarchy leads to war. If they view each other as friends (like the EU), anarchy leads to peace.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marxism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-yellow-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-marxism')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-hammer text-3xl text-yellow-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Marxism</h3>
+                                <p class="text-yellow-400 text-sm">Chapter 8 • Economic Structures</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-marxism"></i>
+                    </div>
+                </div>
+                <div id="theory-marxism" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <p class="text-slate-300 text-sm mb-4">Economics drives politics, not the other way around. IR is about the struggle between the "haves" and the "have-nots" on a global scale.</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Dependency Theory</h4>
+                            <p class="text-slate-300 text-sm">The "Core" (rich industrialized nations) keeps the "Periphery" (poor developing nations) dependent by extracting raw materials and labor, preventing them from developing.</p>
+                        </div>
+                        <div>
+                            <div class="quote-block" style="border-color: #eab308;">
+                                "Imperialism is the highest stage of capitalism."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Vladimir Lenin</div>
+                            </div>
+                            <h4 class="font-bold text-white mb-3 text-lg">World Systems Theory (Wallerstein)</h4>
+                            <div class="flex gap-2 mt-2">
+                                <div class="flex-1 bg-green-900/50 p-2 rounded text-center text-xs text-green-300 border border-green-500/30">
+                                    <strong>Core</strong><br>USA, EU<br>High skill, high wage
+                                </div>
+                                <div class="flex-1 bg-yellow-900/50 p-2 rounded text-center text-xs text-yellow-300 border border-yellow-500/30">
+                                    <strong>Semi-Periphery</strong><br>India, Brazil<br>Manufacturing
+                                </div>
+                                <div class="flex-1 bg-red-900/50 p-2 rounded text-center text-xs text-red-300 border border-red-500/30">
+                                    <strong>Periphery</strong><br>DRC, Haiti<br>Raw materials
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feminism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-pink-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-feminism')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-venus text-3xl text-pink-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Feminism</h3>
+                                <p class="text-pink-400 text-sm">Chapter 9 • Gender & Power</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-feminism"></i>
+                    </div>
+                </div>
+                <div id="theory-feminism" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <p class="text-slate-300 text-sm mb-4">Gender matters. Traditional IR is "gendered"—it assumes a masculine perspective (rational, war-focused) and ignores the feminine (care, reproduction).</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Key Distinctions</h4>
+                            <ul class="space-y-2 text-slate-300 text-sm">
+                                <li><strong>Empirical:</strong> Adding women to the study (e.g., women as victims of war).</li>
+                                <li><strong>Analytical:</strong> Asking how the system is built on gendered hierarchies.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="quote-block" style="border-color: #ec4899;">
+                                "Gender is not just about women. It is about the social construction of power relations."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Cynthia Enloe</div>
+                            </div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Case Study: Bananas, Beaches and Bases</h4>
+                            <p class="text-slate-300 text-sm">Enloe asks "Where are the women?" in IR. She finds them in military bases (as wives/sex workers), in factories (making uniforms), and as refugees. IR cannot be understood without looking at these roles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Colonialism Deep Dive -->
+            <div class="mb-8 glass-panel rounded-xl overflow-hidden border-l-4 border-green-500">
+                <div class="p-6 cursor-pointer hover:bg-slate-800 transition-colors" onclick="toggleTheory('theory-postcolonial')">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-globe-africa text-3xl text-green-500"></i>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Post-Colonialism</h3>
+                                <p class="text-green-400 text-sm">Chapter 10 • Eurocentrism & Voice</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform" id="icon-postcolonial"></i>
+                    </div>
+                </div>
+                <div id="theory-postcolonial" class="theory-content bg-slate-800/50">
+                    <div class="p-6 grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Core Assumptions</h4>
+                            <p class="text-slate-300 text-sm mb-4">IR is Eurocentric. It treats Western history as "universal" history and ignores the colonial experience that shaped the modern world.</p>
+                            
+                            <h4 class="font-bold text-white mb-3 text-lg">Orientalism (Said)</h4>
+                            <p class="text-slate-300 text-sm">The West constructed the "Orient" (East) as exotic, backward, and irrational to justify dominating it. This lens still affects how we view the Middle East today.</p>
+                        </div>
+                        <div>
+                            <div class="quote-block" style="border-color: #22c55e;">
+                                "The Orient was almost a European invention."
+                                <div class="text-right text-xs mt-2 text-slate-400">— Edward Said</div>
+                            </div>
+                            <h4 class="font-bold text-white mb-3 text-lg">Subaltern Studies</h4>
+                            <p class="text-slate-300 text-sm">Giving voice to the "Subaltern"—those who are economically dispossessed and outside the power structure (e.g., rural poor in India, Indigenous populations).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATIONS SECTION -->
+    <section id="simulations" class="py-20 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Advanced Theory Simulations</h2>
+                <p class="text-slate-400">Interactive models of recent global events through different theoretical lenses.</p>
+            </div>
+
+            <!-- Simulation 1: Security Dilemma (Realism) -->
+            <div class="mb-12 glass-panel p-6 rounded-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white"><i class="fas fa-bomb text-red-500 mr-2"></i>The Security Dilemma</h3>
+                        <p class="text-slate-400 text-sm">Realism in Action: Why defensive actions lead to offensive spirals.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="resetSim1()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded text-white text-sm transition-colors">
+                            <i class="fas fa-redo mr-2"></i>Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <canvas id="simCanvas1" width="800" height="400"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-lg border border-red-500/30">
+                            <h4 class="text-red-400 font-bold mb-2">Simulation Controls</h4>
+                            <p class="text-xs text-slate-300 mb-4">Watch as State A (Blue) builds a defensive wall. State B (Red) interprets this as a threat and builds missiles. This escalates into an arms race.</p>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-slate-400">
+                                    <span>State A Anxiety:</span>
+                                    <span id="anxiety-a">Low</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div id="bar-a" class="bg-blue-500 h-2 rounded-full" style="width: 10%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-400 mt-2">
+                                    <span>State B Anxiety:</span>
+                                    <span id="anxiety-b">Low</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div id="bar-b" class="bg-red-500 h-2 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-lg">
+                            <h4 class="text-white font-bold mb-2 text-sm">Realist Insight</h4>
+                            <p class="text-xs text-slate-300 italic">"In an anarchic system, one state's defensive measure is another state's offensive threat."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation 2: Institutional Cooperation (Liberalism) -->
+            <div class="mb-12 glass-panel p-6 rounded-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white"><i class="fas fa-hand-holding-water text-blue-500 mr-2"></i>Tragedy of the Commons</h3>
+                        <p class="text-slate-400 text-sm">Liberalism vs. Realism: Can institutions solve collective action problems?</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="toggleInstitution()" id="btn-institution" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded text-white text-sm transition-colors">
+                            Activate UN Treaty
+                        </button>
+                        <button onclick="resetSim2()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded text-white text-sm transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <canvas id="simCanvas2" width="800" height="400"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-lg border border-blue-500/30">
+                            <h4 class="text-blue-400 font-bold mb-2">The Scenario</h4>
+                            <p class="text-xs text-slate-300 mb-4">Multiple states share a fishing lake (The Commons). Without rules, they overfish (Realist outcome). With an institution, they regulate.</p>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-slate-400">
+                                    <span>Fish Population:</span>
+                                    <span id="fish-count" class="text-green-400">1000</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div id="bar-fish" class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-slate-400 mt-2">
+                                    <span>State Cooperation:</span>
+                                    <span id="coop-level" class="text-red-400">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation 3: Norm Diffusion (Constructivism) -->
+            <div class="glass-panel p-6 rounded-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white"><i class="fas fa-users text-purple-500 mr-2"></i>Norm Cascade</h3>
+                        <p class="text-slate-400 text-sm">Constructivism: How ideas spread through the international system.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="addNormEntrepreneur()" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded text-white text-sm transition-colors">
+                            Add Norm Entrepreneur
+                        </button>
+                        <button onclick="resetSim3()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded text-white text-sm transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <canvas id="simCanvas3" width="800" height="400"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-slate-900 p-4 rounded-lg border border-purple-500/30">
+                            <h4 class="text-purple-400 font-bold mb-2">The Process</h4>
+                            <p class="text-xs text-slate-300 mb-4">1. <strong>Norm Emergence:</strong> Actors promote new ideas.<br>2. <strong>Norm Cascade:</strong> States adopt the norm for legitimacy.<br>3. <strong>Internalization:</strong> The norm becomes taken for granted.</p>
+                            <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                                <div class="bg-slate-800 p-2 rounded">
+                                    <div class="text-slate-500">Traditional</div>
+                                    <div id="count-trad" class="text-xl font-bold text-slate-300">50</div>
+                                </div>
+                                <div class="bg-slate-800 p-2 rounded">
+                                    <div class="text-purple-400">New Norm Adopters</div>
+                                    <div id="count-new" class="text-xl font-bold text-purple-400">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 mb-4">Study Guide based on "International Relations: An Introduction to the Discipline" by Sizwe Mpofu-Walsh.</p>
+            <p class="text-slate-600 text-sm">Generated for educational purposes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation & UI Logic ---
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = element.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function toggleTheory(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id.split('-')[1]);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close others
+                document.querySelectorAll('.theory-content').forEach(el => {
+                    el.classList.remove('active');
+                });
+                document.querySelectorAll('.fa-chevron-down').forEach(el => {
+                    el.style.transform = 'rotate(0deg)';
+                });
+
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- Simulation 1: Security Dilemma (Realism) ---
+        const canvas1 = document.getElementById('simCanvas1');
+        const ctx1 = canvas1.getContext('2d');
+        let sim1State = {
+            stateA: { x: 200, y: 200, missiles: 0, defense: 0, color: '#3b82f6' },
+            stateB: { x: 600, y: 200, missiles: 0, defense: 0, color: '#ef4444' },
+            time: 0,
+            stage: 0 // 0: calm, 1: A builds defense, 2: B builds missiles, 3: Arms race
+        };
+
+        function resetSim1() {
+            sim1State = {
+                stateA: { x: 200, y: 200, missiles: 0, defense: 0, color: '#3b82f6' },
+                stateB: { x: 600, y: 200, missiles: 0, defense: 0, color: '#ef4444' },
+                time: 0,
+                stage: 0
+            };
+            document.getElementById('bar-a').style.width = '10%';
+            document.getElementById('bar-b').style.width = '10%';
+            document.getElementById('anxiety-a').innerText = 'Low';
+            document.getElementById('anxiety-b').innerText = 'Low';
+        }
+
+        function drawSim1() {
+            ctx1.clearRect(0, 0, canvas1.width, canvas1.height);
+            
+            // Background
+            ctx1.fillStyle = '#0f172a';
+            ctx1.fillRect(0, 0, canvas1.width, canvas1.height);
+
+            // Logic
+            sim1State.time += 0.01;
+            
+            if (sim1State.time > 2 && sim1State.stage === 0) {
+                sim1State.stage = 1; // A starts building defense
+                document.getElementById('anxiety-a').innerText = 'Building Defense';
+                document.getElementById('bar-a').style.width = '40%';
+            }
+            if (sim1State.stage === 1) {
+                sim1State.stateA.defense += 0.5;
+                if (sim1State.stateA.defense > 50) {
+                    sim1State.stage = 2; // B reacts
+                    document.getElementById('anxiety-b').innerText = 'Threat Detected!';
+                    document.getElementById('bar-b').style.width = '70%';
+                }
+            }
+            if (sim1State.stage === 2) {
+                sim1State.stateB.missiles += 0.2;
+                if (sim1State.stateB.missiles > 10) {
+                    sim1State.stage = 3; // Arms race
+                    document.getElementById('anxiety-a').innerText = 'Arms Race!';
+                    document.getElementById('bar-a').style.width = '95%';
+                }
+            }
+            if (sim1State.stage === 3) {
+                sim1State.stateA.missiles += 0.3;
+                sim1State.stateB.missiles += 0.3;
+            }
+
+            // Draw States
+            drawCountry(ctx1, sim1State.stateA, "State A");
+            drawCountry(ctx1, sim1State.stateB, "State B");
+
+            // Draw Defense (Shield)
+            if (sim1State.stateA.defense > 0) {
+                ctx1.beginPath();
+                ctx1.arc(sim1State.stateA.x, sim1State.stateA.y, 60, Math.PI * 1.2, Math.PI * 1.8);
+                ctx1.strokeStyle = '#3b82f6';
+                ctx1.lineWidth = 5;
+                ctx1.stroke();
+                ctx1.fillStyle = 'rgba(59, 130, 246, 0.2)';
+                ctx1.fill();
+            }
+
+            // Draw Missiles
+            for(let i=0; i<Math.floor(sim1State.stateA.missiles); i++) {
+                drawMissile(ctx1, sim1State.stateA.x + 40 + (i*5), sim1State.stateA.y - 40, '#3b82f6');
+            }
+            for(let i=0; i<Math.floor(sim1State.stateB.missiles); i++) {
+                drawMissile(ctx1, sim1State.stateB.x - 40 - (i*5), sim1State.stateB.y - 40, '#ef4444');
+            }
+
+            requestAnimationFrame(drawSim1);
+        }
+
+        function drawCountry(ctx, state, label) {
+            ctx.beginPath();
+            ctx.arc(state.x, state.y, 40, 0, Math.PI * 2);
+            ctx.fillStyle = '#1e293b';
+            ctx.fill();
+            ctx.strokeStyle = state.color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            ctx.fillStyle = '#fff';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, state.x, state.y + 5);
+        }
+
+        function drawMissile(ctx, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, 4, 20);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x+2, y-5);
+            ctx.lineTo(x+4, y);
+            ctx.fill();
+        }
+
+        // --- Simulation 2: Tragedy of the Commons (Liberalism) ---
+        const canvas2 = document.getElementById('simCanvas2');
+        const ctx2 = canvas2.getContext('2d');
+        let sim2State = {
+            fish: 1000,
+            boats: [],
+            institution: false,
+            cooperation: 0
+        };
+
+        // Init boats
+        for(let i=0; i<5; i++) {
+            sim2State.boats.push({
+                x: 100 + i*120,
+                y: 100 + Math.random()*200,
+                catch: 0,
+                compliant: false
+            });
+        }
+
+        function resetSim2() {
+            sim2State.fish = 1000;
+            sim2State.cooperation = 0;
+            sim2State.institution = false;
+            sim2State.boats.forEach(b => {
+                b.catch = 0;
+                b.compliant = false;
+            });
+            document.getElementById('btn-institution').innerText = "Activate UN Treaty";
+            document.getElementById('btn-institution').className = "px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded text-white text-sm transition-colors";
+            updateSim2UI();
+        }
+
+        function toggleInstitution() {
+            sim2State.institution = !sim2State.institution;
+            const btn = document.getElementById('btn-institution');
+            if(sim2State.institution) {
+                btn.innerText = "Deactivate Treaty";
+                btn.className = "px-4 py-2 bg-red-600 hover:bg-red-500 rounded text-white text-sm transition-colors";
+                sim2State.boats.forEach(b => b.compliant = true);
+            } else {
+                btn.innerText = "Activate UN Treaty";
+                btn.className = "px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded text-white text-sm transition-colors";
+                sim2State.boats.forEach(b => b.compliant = false);
+            }
+        }
+
+        function updateSim2UI() {
+            document.getElementById('fish-count').innerText = Math.floor(sim2State.fish);
+            document.getElementById('bar-fish').style.width = Math.max(0, (sim2State.fish/1000)*100) + '%';
+            
+            const coopPercent = Math.floor((sim2State.cooperation / (sim2State.boats.length * 100)) * 100);
+            document.getElementById('coop-level').innerText = coopPercent + '%';
+            document.getElementById('coop-level').className = coopPercent > 50 ? 'text-green-400' : 'text-red-400';
+        }
+
+        function drawSim2() {
+            ctx2.clearRect(0, 0, canvas2.width, canvas2.height);
+            ctx2.fillStyle = '#0f172a';
+            ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
+
+            // Water
+            ctx2.fillStyle = sim2State.fish < 200 ? '#451a1a' : '#1e3a8a'; // Red if dead, blue if alive
+            ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
+
+            // Fish
+            if (sim2State.fish > 0) {
+                ctx2.fillStyle = '#fbbf24';
+                for(let i=0; i<Math.min(sim2State.fish/10, 50); i++) {
+                    const fx = (Math.sin(i + Date.now()/1000) * 300) + 400;
+                    const fy = (Math.cos(i * 1.5) * 150) + 200;
+                    ctx2.beginPath();
+                    ctx2.arc(fx, fy, 3, 0, Math.PI*2);
+                    ctx2.fill();
+                }
+            }
+
+            // Boats
+            sim2State.boats.forEach((boat, index) => {
+                // Move boat
+                boat.x += Math.sin(Date.now()/1000 + index) * 0.5;
+                
+                // Draw Boat
+                ctx2.fillStyle = boat.compliant ? '#22c55e' : '#ef4444';
+                ctx2.beginPath();
+                ctx2.moveTo(boat.x, boat.y);
+                ctx2.lineTo(boat.x - 10, boat.y + 20);
+                ctx2.lineTo(boat.x + 10, boat.y + 20);
+                ctx2.fill();
+
+                // Fishing Logic
+                if (sim2State.fish > 0) {
+                    if (boat.compliant) {
+                        // Sustainable fishing
+                        if (Math.random() < 0.01) sim2State.fish -= 1;
+                        if (boat.catch < 20) boat.catch += 0.1;
+                    } else {
+                        // Overfishing
+                        if (Math.random() < 0.05) sim2State.fish -= 2;
+                        if (boat.catch < 100) boat.catch += 0.5;
+                    }
+                }
+                
+                // Draw Catch
+                ctx2.fillStyle = '#fff';
+                ctx2.fillText(Math.floor(boat.catch), boat.x - 5, boat.y + 35);
+            });
+
+            // Regeneration
+            if (sim2State.fish < 1000 && Math.random() < 0.1) sim2State.fish += 1;
+
+            sim2State.cooperation = sim2State.boats.reduce((acc, b) => acc + b.catch, 0);
+            updateSim2UI();
+
+            requestAnimationFrame(drawSim2);
+        }
+
+        // --- Simulation 3: Norm Diffusion (Constructivism) ---
+        const canvas3 = document.getElementById('simCanvas3');
+        const ctx3 = canvas3.getContext('2d');
+        let sim3State = {
+            states: [],
+            entrepreneurs: []
+        };
+
+        // Init states
+        for(let i=0; i<50; i++) {
+            sim3State.states.push({
+                x: Math.random() * 800,
+                y: Math.random() * 400,
+                adopted: false,
+                size: 5 + Math.random() * 5
+            });
+        }
+
+        function resetSim3() {
+            sim3State.states.forEach(s => s.adopted = false);
+            sim3State.entrepreneurs = [];
+            updateSim3UI();
+        }
+
+        function addNormEntrepreneur() {
+            sim3State.entrepreneurs.push({
+                x: Math.random() * 800,
+                y: Math.random() * 400,
+                radius: 0
+            });
+        }
+
+        function updateSim3UI() {
+            const adopted = sim3State.states.filter(s => s.adopted).length;
+            const traditional = sim3State.states.length - adopted;
+            document.getElementById('count-trad').innerText = traditional;
+            document.getElementById('count-new').innerText = adopted;
+        }
+
+        function drawSim3() {
+            ctx3.clearRect(0, 0, canvas3.width, canvas3.height);
+            ctx3.fillStyle = '#0f172a';
+            ctx3.fillRect(0, 0, canvas3.width, canvas3.height);
+
+            // Draw Connections
+            ctx3.strokeStyle = 'rgba(168, 85, 247, 0.1)';
+            ctx3.lineWidth = 1;
+            for(let i=0; i<sim3State.states.length; i++) {
+                for(let j=i+1; j<sim3State.states.length; j++) {
+                    const dx = sim3State.states[i].x - sim3State.states[j].x;
+                    const dy = sim3State.states[i].y - sim3State.states[j].y;
+                    if (Math.sqrt(dx*dx + dy*dy) < 100) {
+                        ctx3.beginPath();
+                        ctx3.moveTo(sim3State.states[i].x, sim3State.states[i].y);
+                        ctx3.lineTo(sim3State.states[j].x, sim3State.states[j].y);
+                        ctx3.stroke();
+                    }
+                }
+            }
+
+            // Draw Entrepreneurs (Pulse)
+            sim3State.entrepreneurs.forEach(ent => {
+                ent.radius += 0.5;
+                if (ent.radius > 150) ent.radius = 0;
+                
+                ctx3.beginPath();
+                ctx3.arc(ent.x, ent.y, ent.radius, 0, Math.PI*2);
+                ctx3.strokeStyle = `rgba(168, 85, 247, ${1 - ent.radius/150})`;
+                ctx3.lineWidth = 2;
+                ctx3.stroke();
+
+                // Influence nearby states
+                sim3State.states.forEach(s => {
+                    const dx = s.x - ent.x;
+                    const dy = s.y - ent.y;
+                    if (Math.sqrt(dx*dx + dy*dy) < ent.radius) {
+                        if (Math.random() < 0.01) s.adopted = true;
+                    }
+                });
+            });
+
+            // Draw States
+            sim3State.states.forEach(s => {
+                // Socialization: If neighbor adopted, higher chance to adopt
+                if (!s.adopted) {
+                    sim3State.states.forEach(neighbor => {
+                        if (neighbor.adopted) {
+                            const dx = s.x - neighbor.x;
+                            const dy = s.y - neighbor.y;
+                            if (Math.sqrt(dx*dx + dy*dy) < 100 && Math.random() < 0.001) {
+                                s.adopted = true;
+                            }
+                        }
+                    });
+                }
+
+                ctx3.beginPath();
+                ctx3.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx3.fillStyle = s.adopted ? '#a855f7' : '#64748b';
+                ctx3.fill();
+            });
+
+            updateSim3UI();
+            requestAnimationFrame(drawSim3);
+        }
+
+        // Start all simulations
+        drawSim1();
+        drawSim2();
+        drawSim3();
+
+    </script>
+</body>
